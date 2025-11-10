@@ -1,0 +1,427 @@
+<html>
+<head>
+<title>Foodie - Menu</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f7df97; color: #333; }
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #ff6600, #ff9933);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  nav .logo { color: #fff; font-size: 28px; text-decoration: none; font-weight: bold; }
+  nav ul { display: flex; list-style: none; gap: 20px; }
+  nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+  nav ul li a:hover { color: #222; }
+  nav button { background: #fff; border: none; padding: 8px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  nav button:hover { background: #ffcc00; color: #000; }
+  h1 {
+    text-align: center;
+    margin: 120px 0 20px;
+    font-size: 46px;
+    color: #ff6600;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  }
+  .filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px auto;
+    gap: 15px;
+  }
+  .filters button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff6600;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .filters button:hover,
+  .filters button.active {
+    background: #ff9933;
+  }
+  .menu-section {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+
+  .menu-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  }
+  .menu-card img {
+    width: 100%;
+    height: 180px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+  }
+  .menu-card:hover img { transform: scale(1.1); }
+
+  .menu-info h3 { font-size: 20px; margin-bottom: 6px; color: #222; }
+  .menu-info p { font-size: 14px; color: #666; margin-bottom: 10px; }
+
+  .menu-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: #ff6600;
+    padding: 5px 12px;
+    border-radius: 12px;
+  }
+  .menu-bottom button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ff6600;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(255,102,0,0.5);
+  }
+  .menu-bottom button:hover {
+    background: #ff9933;
+    box-shadow: 0 5px 15px rgba(255,153,51,0.6);
+  }
+  .special::before {
+    content: "★ Popular";
+    position: absolute;
+    top: 15px;
+    left: -30px;
+    background: #ff6600;
+    color: #fff;
+    padding: 5px 40px;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(-45deg);
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Street Stuff</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="review.html">Review</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="login.html"><button>Login</button></a>
+</nav>
+
+<h1>Our Delicious Menu</h1>
+<div class="filters">
+  <button class="filter-btn active" data-category="all">All</button>
+  <button class="filter-btn" data-category="burgers">Burgers</button>
+  <button class="filter-btn" data-category="pizzas">Pizzas</button>
+  <button class="filter-btn" data-category="sandwiches">Sandwiches</button>
+  <button class="filter-btn" data-category="pastas">Pastas</button>
+  <button class="filter-btn" data-category="snacks">Snacks</button>
+  <button class="filter-btn" data-category="drinks">Drinks</button>
+  <button class="filter-btn" data-category="desserts">Desserts</button>
+  <button class="filter-btn" data-category="combos">Combos</button>
+</div>
+<div class="menu-section">
+  <div class="menu-card special" data-category="burgers">
+    <img src="cheese.jpg" alt="Cheese Burger">
+    <div class="menu-info">
+      <h3>Cheese Burger</h3>
+      <p>Juicy grilled beef patty with cheese, lettuce & tomato.</p>
+      <div class="menu-bottom"><span class="price">₹149</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="burgers">
+    <img src="chickenburger.jpg" alt="Chicken Burger">
+    <div class="menu-info">
+      <h3>Chicken Burger</h3>
+      <p>Crispy chicken fillet with mayo & fresh veggies.</p>
+      <div class="menu-bottom"><span class="price">₹169</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="burgers">
+    <img src="chiliburger.jpg" alt="Chili Burger">
+    <div class="menu-info">
+      <h3>Chili Burger</h3>
+      <p>Spicy chili beef patty with jalapenos & cheese.</p>
+      <div class="menu-bottom"><span class="price">₹179</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card" data-category="pizzas">
+    <img src="peperonipizza.jpg" alt="Pepperoni Pizza">
+    <div class="menu-info">
+      <h3>Pepperoni Pizza</h3>
+      <p>Cheesy pizza topped with spicy pepperoni & herbs.</p>
+      <div class="menu-bottom"><span class="price">₹249</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card special" data-category="pizzas">
+    <img src="veggiedelite.jpg" alt="Veggie Pizza">
+    <div class="menu-info">
+      <h3>Veggie Delight Pizza</h3>
+      <p>Loaded with mushrooms, olives, capsicum & onions.</p>
+      <div class="menu-bottom"><span class="price">₹249</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="pizzas">
+    <img src="cheeseburst.jpg" alt="Cheese Burst Pizza">
+    <div class="menu-info">
+      <h3>Cheese Burst Pizza</h3>
+      <p>Extra cheesy pizza with a golden crust.</p>
+      <div class="menu-bottom"><span class="price">₹259</span><button>Add</button></div>
+    </div>
+  </div>
+
+
+  <div class="menu-card" data-category="sandwiches">
+    <img src="grilledsandwich.jpg" alt="Grilled Sandwich">
+    <div class="menu-info">
+      <h3>Grilled Sandwich</h3>
+      <p>Toasted bread with veggies & cheese filling.</p>
+      <div class="menu-bottom"><span class="price">₹99</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="sandwiches">
+    <img src="clubsandwich.jpg" alt="Club Sandwich">
+    <div class="menu-info">
+      <h3>Club Sandwich</h3>
+      <p>Layered sandwich with chicken, lettuce & mayo.</p>
+      <div class="menu-bottom"><span class="price">₹139</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card special" data-category="sandwiches">
+    <img src="monte.jpg" alt="MonteCristo Sandwich">
+    <div class="menu-info">
+      <h3>MonteCristo Sandwich</h3>
+      <p>A fried sandwich with ham, turkey, and Swiss cheese dipped in egg </p>
+      <div class="menu-bottom"><span class="price">₹120</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card" data-category="pastas">
+    <img src="arrabitapasta.jpg" alt="Arrabiata Pasta">
+    <div class="menu-info">
+      <h3>Arrabiata Pasta</h3>
+      <p>Spicy tomato sauce with penne pasta.</p>
+      <div class="menu-bottom"><span class="price">₹159</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="pastas">
+    <img src="whitesaucepasta.jpg" alt="White Sauce Pasta">
+    <div class="menu-info">
+      <h3>White Sauce Pasta</h3>
+      <p>Creamy pasta with cheese & herbs.</p>
+      <div class="menu-bottom"><span class="price">₹179</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="pastas">
+    <img src="spaghetti.jpg" alt="spaghetti">
+    <div class="menu-info">
+      <h3>Spaghetti</h3>
+      <p>Creamy pasta with cheese & herbs.</p>
+      <div class="menu-bottom"><span class="price">₹137</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card" data-category="snacks">
+    <img src="frenchfries.jpg" alt="French Fries">
+    <div class="menu-info">
+      <h3>French Fries</h3>
+      <p>Crispy golden fries served with ketchup.</p>
+      <div class="menu-bottom"><span class="price">₹69</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card special" data-category="snacks">
+    <img src="donuts.jpg" alt="Donuts">
+    <div class="menu-info">
+      <h3>Donuts</h3>
+      <p>Cheesy nachos with jalapenos & salsa dip.</p>
+      <div class="menu-bottom"><span class="price">₹129</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="snacks">
+    <img src="LoadedNachos.jpg" alt="Loaded Nachos">
+    <div class="menu-info">
+      <h3>Loaded Nachos</h3>
+      <p>Cheesy nachos with jalapenos & salsa dip.</p>
+      <div class="menu-bottom"><span class="price">₹120</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="snacks">
+    <img src="puffpatties.jpg" alt="Loaded Nachos">
+    <div class="menu-info">
+      <h3>Puff Patties</h3>
+      <p>Crispy puff pastry stuffed with spicy chicken.</p>
+      <div class="menu-bottom"><span class="price">₹99</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card" data-category="drinks">
+    <img src="cola.jpg" alt="Cola">
+    <div class="menu-info">
+      <h3>Chilled Cola</h3>
+      <p>Refreshing cold drink to go with meals.</p>
+      <div class="menu-bottom"><span class="price">₹49</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="drinks">
+    <img src="lemonade.jpg" alt="Lemonade">
+    <div class="menu-info">
+      <h3>Fresh Lemonade</h3>
+      <p>Cool & tangy homemade lemonade.</p>
+      <div class="menu-bottom"><span class="price">₹59</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card special" data-category="drinks">
+    <img src="cold.jpg" alt="Lemonade">
+    <div class="menu-info">
+      <h3>Hot Chocolate</h3>
+      <p>Hot & tasty chocolate .</p>
+      <div class="menu-bottom"><span class="price">₹65</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="drinks">
+    <img src="oreomilkshake.jpg" alt="Lemonade">
+    <div class="menu-info">
+      <h3>MilkShake</h3>
+      <p>Cool & tasty chocolate coffee.</p>
+      <div class="menu-bottom"><span class="price">₹55</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="drinks">
+    <img src="coffeee.jpg" alt="Lemonade">
+    <div class="menu-info">
+      <h3>Coffee</h3>
+      <p>Great coffee starts with the hands that brew it.</p>
+      <div class="menu-bottom"><span class="price">₹75</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="drinks">
+    <img src="tea.jpg" alt="Lemonade">
+    <div class="menu-info">
+      <h3>Tea</h3>
+      <p>Refreshing hot tea brewed with rich aroma and taste.</p>
+      <div class="menu-bottom"><span class="price">₹20</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card" data-category="desserts">
+    <img src="vanilla.jpg" alt="Ice Cream">
+    <div class="menu-info">
+      <h3>Vanilla Ice Cream</h3>
+      <p>Classic creamy vanilla ice cream scoop.</p>
+      <div class="menu-bottom"><span class="price">₹79</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="desserts">
+    <img src="browni.jpg" alt="Chocolate Brownie">
+    <div class="menu-info">
+      <h3>Chocolate Brownie</h3>
+      <p>Warm brownie topped with chocolate syrup.</p>
+      <div class="menu-bottom"><span class="price">₹99</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card special" data-category="desserts">
+    <img src="waffle.jpg" alt="Waffle">
+    <div class="menu-info">
+      <h3>Waffle Pie</h3>
+      <p>Warm brownie topped with chocolate syrup.</p>
+      <div class="menu-bottom"><span class="price">₹99</span><button>Add</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card special" data-category="combos">
+    <img src="drink,burger,fries.jpg" alt="Burger Combo">
+    <div class="menu-info">
+      <h3>Burger + Fries + Drink</h3>
+      <p>Cheese burger served with fries & soft drink.</p>
+      <div class="menu-bottom"><span class="price">₹270</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="combos">
+    <img src="Pizza + Drink.jpg" alt="Pizza Combo">
+    <div class="menu-info">
+      <h3>Pizza + Drink</h3>
+      <p>Medium Veggie Pizza with chilled drink.</p>
+      <div class="menu-bottom"><span class="price">₹299</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="combos">
+    <img src="Chicken Burger + Nuggets + Lemonade.png" alt="Pizza Combo">
+    <div class="menu-info">
+      <h3>Chicken Burger + Nuggets + Lemonade</h3> 
+      <p>Chicken burger with nuggets and  lemonade.</p>
+      <div class="menu-bottom"><span class="price">₹350</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="combos">
+    <img src="combo.jpg" alt="Pizza Combo">
+    <div class="menu-info">
+      <h3>Burger+ Drink</h3>
+      <p>Double chicken burger with chilled drink.</p>
+      <div class="menu-bottom"><span class="price">₹199</span><button>Add</button></div>
+    </div>
+  </div>
+  <div class="menu-card" data-category="combos">
+    <img src="comingsoon.jpg" alt="Combo Coming Soon">
+    <div class="menu-info">
+      <h3>Coming Soon</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const menuCards = document.querySelectorAll('.menu-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.filter-btn.active').classList.remove('active');
+      btn.classList.add('active');
+      const category = btn.getAttribute('data-category');
+      menuCards.forEach(card => {
+        if(category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

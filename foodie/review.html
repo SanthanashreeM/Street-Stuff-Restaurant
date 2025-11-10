@@ -1,0 +1,162 @@
+<html>
+<head>
+    <title>Review - Foodie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f7df97; color: #333; }
+
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #ff6600, #ff9933);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  nav .logo { color: #fff; font-size: 28px; text-decoration: none; font-weight: bold; }
+  nav ul { display: flex; list-style: none; gap: 20px; }
+  nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+  nav ul li a:hover { color: #222; }
+  nav button { background: #fff; border: none; padding: 8px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  nav button:hover { background: #ffcc00; color: #000; }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .container h1 {
+            text-align: center;
+            color: #ff6600;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .container h1::after {
+            content: '';
+            height: 4px;
+            background: #ff6600;
+
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            gap: 30px;
+        }
+
+        .review {
+            background: white;
+            padding: 20px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .review:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .review img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6600;
+        }
+        .review strong {
+            color: #ff6600;
+        }
+
+        .review-form {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .review-form h2 {
+            margin-top: 0;
+            color: #ff6600;
+        }
+        .review-form input, 
+        .review-form textarea, 
+        .review-form button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        .review-form button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .review-form button:hover {
+            background: #e65c00;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Street Stuff</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="review.html">Review</a></li>
+            <li><a href="blog.html">Blog</a></li>
+        </ul>
+        <a href="login.html"><button>Login</button></a>
+    </nav>
+
+    <div class="container">
+        <h1>Customer Reviews</h1>
+
+        <div class="grid">
+            <div>
+                <div class="review">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John">
+                    <div><strong>John:</strong> Amazing food and quick service!</div>
+                </div>
+                <div class="review">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Priya">
+                    <div><strong>Priya:</strong> Loved the pasta! Will order again.</div>
+                </div>
+                <div class="review">
+                    <img src="https://randomuser.me/api/portraits/men/18.jpg" alt="Alex">
+                    <div><strong>Alex:</strong> Great ambience and friendly staff.</div>
+                </div>
+                <div class="review">
+                    <img src="https://randomuser.me/api/portraits/women/25.jpg" alt="Sophia">
+                    <div><strong>Sophia:</strong> The desserts are to die for!</div>
+                </div>
+            </div>
+
+
+            <div class="review-form">
+                <h2>Give Your Review</h2>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <textarea placeholder="Your Review" rows="7" required></textarea>
+                    <button type="submit">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

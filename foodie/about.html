@@ -1,0 +1,94 @@
+<html>
+<head>
+<title>About - Foodie</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f7df97; color: #333; }
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #ff6600, #ff9933);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  nav .logo { color: #fff; font-size: 28px; text-decoration: none; font-weight: bold; }
+  nav ul { display: flex; list-style: none; gap: 20px; }
+  nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+  nav ul li a:hover { color: #222; }
+  nav button { background: #fff; border: none; padding: 8px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+  nav button:hover { background: #ffcc00; color: #000; }
+
+  /* Page Header */
+  h1 {
+    text-align: center;
+    margin: 120px 0 20px;
+    font-size: 46px;
+    color: #ff6600;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  }
+  .about-container {
+    max-width: 1200px;
+    margin: 20px auto 60px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: center;
+  }
+  .about-text h2 {
+    font-size: 36px;
+    color: #ff6600;
+    margin-bottom: 20px;
+  }
+  .about-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+  }
+  .about-image img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+  }
+  .about-image img:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Street Stuff</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="review.html">Review</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="login.html"><button>Login</button></a>
+</nav>
+
+<h1>About Foodie</h1>
+
+<div class="about-container">
+  <div class="about-text">
+    <h2>Our Story</h2>
+    <p>Welcome to Street Stuff! Just like our menu, our story is all about flavor and creativity. We are passionate about crafting dishes that combine traditional tastes with modern twists. Each item on our menu is carefully prepared with fresh, high-quality ingredients to ensure you get the perfect culinary experience.</p>
+    <p>Our chefs work tirelessly to bring you new and exciting dishes, from sizzling burgers to delightful desserts. Foodie is not just about eating; it’s about celebrating every meal with passion and love for good food.</p>
+  </div>
+  <div class="about-image">
+    <img src="about.jpg" alt="Delicious food">
+  </div>
+</div>
+
+</body>
+</html>
